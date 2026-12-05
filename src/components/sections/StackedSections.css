@@ -1,0 +1,76 @@
+.stack-container {
+  position: relative;
+  padding: 40px 5%;
+  padding-bottom: 20vh;
+}
+
+.stack-card {
+  position: sticky;
+  top: 80px;
+  width: 100%;
+
+  /* ✅ svh = small viewport height: ukur tinggi tanpa browser chrome */
+  /* vh sebagai fallback untuk browser lama */
+  height: 75vh;
+  height: 75svh;
+
+  min-height: 400px;
+  margin-bottom: 10vh;
+  border-radius: 24px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  padding: 50px;
+  color: white;
+
+  /* ✅ clip = potong visual saja, tidak buat scroll container baru
+     hidden = buat scroll container → ganggu sticky + merusak transform GSAP */
+  overflow: clip;
+
+  transform-origin: center top;
+  will-change: transform, opacity;
+}
+
+.stack-number {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.stack-content h1 {
+  font-size: clamp(48px, 10vw, 120px);
+  margin: 0 0 20px;
+}
+
+.stack-content p {
+  font-size: 20px;
+  max-width: 450px;
+  line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+  .stack-container {
+    padding: 20px 16px;
+    padding-bottom: 10vh;
+  }
+
+  .stack-card {
+    top: 60px;
+
+    /* ✅ sama: pakai svh agar tidak terpotong browser chrome */
+    height: 70vh;
+    height: 70svh;
+
+    min-height: 350px;
+    padding: 28px;
+  }
+
+  .stack-content h1 {
+    font-size: 52px;
+  }
+
+  .stack-content p {
+    font-size: 16px;
+  }
+}

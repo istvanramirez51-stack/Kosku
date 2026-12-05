@@ -1,0 +1,48 @@
+import type { Room } from '@/types/room';
+
+export const FALLBACK_ROOMS: Room[] = [
+  {
+    id: 'std-01',
+    name: 'Kamar Standard 101',
+    type_id: 'standard',
+    type_name: 'Standard',
+    price_monthly: 950000,
+    status: 'available',
+    facilities: ['Kasur & lemari', 'Meja kerja', 'WiFi', 'Kamar mandi luar'],
+    photo_url: null,
+    is_featured: false,
+  },
+  {
+    id: 'std-02',
+    name: 'Kamar Standard 102',
+    type_id: 'standard',
+    type_name: 'Standard',
+    price_monthly: 950000,
+    status: 'available',
+    facilities: ['Kasur & lemari', 'Meja kerja', 'WiFi', 'Kamar mandi luar'],
+    photo_url: null,
+    is_featured: false,
+  },
+  {
+    id: 'vip-01',
+    name: 'Kamar VIP 201',
+    type_id: 'vip',
+    type_name: 'VIP',
+    price_monthly: 1500000,
+    status: 'available',
+    facilities: ['AC', 'Kamar mandi dalam', 'WiFi', 'Kasur, lemari & meja kerja', 'TV'],
+    photo_url: null,
+    is_featured: true,
+  },
+  {
+    id: 'vip-02',
+    name: 'Kamar VIP 202',
+    type_id: 'vip',
+    type_name: 'VIP',
+    price_monthly: 1500000,
+    status: 'available',
+    facilities: ['AC', 'Kamar mandi dalam', 'WiFi', 'Kasur, lemari & meja kerja', 'TV'],
+    photo_url: null,
+    is_featured: true,
+  },
+];

@@ -1,0 +1,119 @@
+
+@import "@fontsource-variable/inter";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@custom-variant dark (&:where(.dark, .dark *, .dark-theme, .dark-theme *));
+
+/* Token warna */
+:root {
+  --c-white: 255 255 255;
+  --c-black: 17 17 17;
+  --c-ink: 17 17 17;
+  --c-cream: 250 246 238;
+  --c-muted: 241 245 249;
+  color-scheme: light;
+}
+
+/* Tema gelap — DEFAULT situs */
+html.dark {
+  --c-white: 18 18 20;
+  --c-black: 240 240 242;
+  --c-ink: 240 240 242;
+  --c-cream: 26 26 29;
+  --c-muted: 34 34 38;
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-white text-ink antialiased;
+}
+
+/* Stacked sections */
+.stack-section {
+  position: sticky;
+  top: 0;
+  transform-origin: center top;
+  will-change: transform, opacity;
+  isolation: isolate;
+  backface-visibility: hidden;
+}
+
+/* Urutan lapisan section */
+.stack-keunggulan {
+  z-index: 10;
+}
+
+.stack-fasilitas {
+  z-index: 20;
+}
+
+.stack-katalog {
+  z-index: 30;
+}
+
+.stack-lokasi {
+  z-index: 40;
+}
+
+/* Section non-stacked tetap mengikuti alur normal */
+main > section:not(.stack-section) {
+  position: relative;
+  z-index: 50;
+}
+
+/* Kurangi optimasi animasi jika pengguna memilih reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .stack-section {
+    will-change: auto;
+  }
+}
+
+/* Transisi halus saat ganti tema */
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition:
+    background-color 200ms ease-out,
+    border-color 200ms ease-out,
+    color 200ms ease-out,
+    fill 200ms ease-out,
+    stroke 200ms ease-out !important;
+}
+
+@layer base {
+  .theme {
+    --font-sans: 'Inter Variable', sans-serif;
+    --font-mono: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Monaco, Consolas, monospace;
+    --font-heading: var(--font-sans);
+  }
+
+  body {
+    @apply font-sans;
+  }
+
+  .maplibregl-popup-content {
+    @apply bg-transparent! shadow-none! p-0! rounded-none!;
+  }
+
+  .maplibregl-popup-tip {
+    @apply hidden!;
+  }
+
+  .maplibregl-ctrl-attrib {
+    @apply bg-background! text-muted-foreground! border-border! rounded-md! border! shadow-sm!;
+  }
+
+  .maplibregl-ctrl-attrib a {
+    @apply text-muted-foreground!;
+  }
+
+  .maplibregl-ctrl-attrib a:hover {
+    @apply text-foreground!;
+  }
+
+  .maplibregl-ctrl-attrib-button {
+    @apply bg-transparent! dark:invert;
+  }
+}
